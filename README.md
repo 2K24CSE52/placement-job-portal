@@ -1,66 +1,104 @@
 # Placement Job Portal
 
-A web-based placement and job portal built with Laravel and Vue.js.
+A web-based placement and job portal built with Laravel, Vue.js, Inertia.js and MySQL.
 
 ## Tech Stack
 
-- Laravel 13
-- PHP 8.3+
-- Vue.js 3
-- Inertia.js
-- TypeScript
-- Tailwind CSS 4
-- MySQL 8+
+| Technology   | Version  |
+| ------------ | -------- |
+| PHP          | 8.3.38   |
+| Laravel      | 13.49.0  |
+| MySQL        | 8.4.3    |
+| Node.js      | 22.24.0  |
+| npm          | 10.9.9   |
+| Composer     | 2.10.3   |
+| Vue.js       | 3        |
+| Inertia.js   | 3        |
+| TypeScript   | Included |
+| Tailwind CSS | 4        |
 
 ## Requirements
 
-- PHP 8.3 or higher
-- Composer
+- PHP 8.3+
+- Composer 2+
 - Node.js 22+
 - npm
-- MySQL
+- MySQL 8+
+- Git
+- Laragon (recommended for Windows)
 
 ## Installation
 
-1. Clone the repository.
-2. Install PHP dependencies:
+Clone the repository:
 
-   composer install
+    git clone https://github.com/2K24CSE52/placement-job-portal.git
 
-3. Install frontend dependencies:
+    cd placement-job-portal
 
-   npm install
+Install PHP dependencies:
 
-4. Create environment file:
+    composer install
 
-   copy .env.example .env
+Install frontend dependencies:
 
-5. Generate application key:
+    npm install
 
-   php artisan key:generate
+Create environment configuration:
 
-6. Configure database credentials in `.env`.
+    copy .env.example .env
 
-7. Run database migrations:
+Generate application key:
 
-   php artisan migrate
+    php artisan key:generate
+
+Create a MySQL database named:
+
+    placement_job_portal
+
+Configure database credentials in `.env`.
+
+Run migrations:
+
+    php artisan migrate
 
 ## Run Locally
 
-Start the Laravel server:
+Start Laravel:
 
     php artisan serve
 
-Start the frontend development server in another terminal:
+Start Vite in another terminal:
 
     npm run dev
 
-Open http://127.0.0.1:8000 in your browser.
+Open:
 
-## Build
+    http://127.0.0.1:8000
+
+## Production Build
 
     npm run build
 
+## Tests
+
+    php artisan test
+
+## Security and Data Policy
+
+- Never commit `.env` or private credentials.
+- `.env.example` contains sample configuration only.
+- `vendor/` and `node_modules/` are excluded from Git.
+- Use only fake or synthetic data during development and testing.
+- Never use real passwords or private personal information.
+
+## Git Workflow
+
+- `main`: Stable project branch.
+- `develop`: Development integration branch.
+- `feat/*`: Individual feature branches.
+
+Changes are integrated into `develop` through Pull Requests.
+
 ## Project Status
 
-Initial project setup and configuration.
+Week 1 — Project Setup and Database Planning.
