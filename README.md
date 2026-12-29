@@ -4,18 +4,18 @@ A web-based placement and job portal built with Laravel, Vue.js, Inertia.js and 
 
 ## Tech Stack
 
-| Technology | Version |
-|---|---|
-| PHP | 8.3.38 |
-| Laravel | 13.49.0 |
-| MySQL | 8.4.3 |
-| Node.js | 22.24.0 |
-| npm | 10.9.9 |
-| Composer | 2.10.3 |
-| Vue.js | 3 |
-| Inertia.js | 3 |
-| TypeScript | Included |
-| Tailwind CSS | 4 |
+| Technology   | Version  |
+| ------------ | -------- |
+| PHP          | 8.3.38   |
+| Laravel      | 13.49.0  |
+| MySQL        | 8.4.3    |
+| Node.js      | 22.24.0  |
+| npm          | 10.9.9   |
+| Composer     | 2.10.3   |
+| Vue.js       | 3        |
+| Inertia.js   | 3        |
+| TypeScript   | Included |
+| Tailwind CSS | 4        |
 
 ## Requirements
 
