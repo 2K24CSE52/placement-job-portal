@@ -60,6 +60,21 @@ The following features are planned after the core portal is functional:
 
 Stretch features will not delay the core six-week implementation.
 
+## 2.2 Persona User Stories
+
+| ID   | Persona   | User story and acceptance check                                                      | Priority  |
+| ---- | --------- | ------------------------------------------------------------------------------------ | --------- |
+| C-01 | Candidate | As a candidate, I can apply once to an open job; a second attempt is rejected.       | Mandatory |
+| C-02 | Candidate | As a candidate, I can withdraw my own application; the change is kept in history.    | Mandatory |
+| C-03 | Candidate | As a candidate, I can filter jobs by skill, location, employment and workplace type. | Mandatory |
+| C-04 | Candidate | As a candidate, I can bookmark a job to revisit it.                                  | Stretch   |
+| E-01 | Employer  | As an employer, I can publish and close jobs for my own company only.                | Mandatory |
+| E-02 | Employer  | As an employer, I can move applicants through allowed statuses with a note.          | Mandatory |
+| E-03 | Employer  | As an employer, I can see hiring analytics for my company.                           | Stretch   |
+| A-01 | Admin     | As an admin, I can suspend users and unpublish jobs; each action is logged.          | Mandatory |
+| A-02 | Admin     | As an admin, I can filter the audit log by user and date.                            | Mandatory |
+| A-03 | Admin     | As an admin, I can export recruitment reports.                                       | Stretch   |
+
 # 3. Functional Requirements
 
 ## 3.1 Candidate Requirements
@@ -137,6 +152,7 @@ Stores authentication and account information for all personas.
 | role              | VARCHAR(20)     | NOT NULL           |
 | email_verified_at | TIMESTAMP       | NULL               |
 | remember_token    | VARCHAR(100)    | NULL               |
+| deactivated_at    | TIMESTAMP       | NULL               |
 | created_at        | TIMESTAMP       | NULL               |
 | updated_at        | TIMESTAMP       | NULL               |
 
@@ -343,12 +359,100 @@ Stores candidate-saved opportunities.
 
 Unique constraint: `(candidate_id, opportunity_id)`.
 
+## 4.2 Foreign Key Delete Rules and Checks
+
+| Foreign key                                 | On delete | Reason                              |
+| ------------------------------------------- | --------- | ----------------------------------- |
+| candidate_profiles.user_id → users.id       | CASCADE   | Profile has no meaning without user |
+| companies.created_by → users.id             | RESTRICT  | Company must keep an owner          |
+| opportunities.company_id → companies.id     | RESTRICT  | Preserve job records                |
+| opportunity_skill (both keys)               | CASCADE   | Pivot rows only                     |
+| candidate_skill (both keys)                 | CASCADE   | Pivot rows only                     |
+| applications.opportunity_id, candidate_id   | RESTRICT  | Preserve application records        |
+| application_status_histories.application_id | RESTRICT  | Preserve audit history              |
+| application_status_histories.changed_by     | RESTRICT  | Preserve who made the change        |
+| notifications.user_id → users.id            | CASCADE   | Personal data of that user          |
+| activity_logs.user_id → users.id            | SET NULL  | Keep the log entry                  |
+| bookmarks.candidate_id, opportunity_id      | CASCADE   | Convenience data only               |
+
+Accounts and companies with history are deactivated, not hard deleted. This needs a `users.deactivated_at` column and replaces the starter kit's account deletion for those users.
+
+Checks: `users.role IN ('candidate', 'employer', 'admin')` and `salary_min <= salary_max`.
+
+The `notifications` table is a custom table keyed by `user_id`, so it uses a custom notification channel instead of Laravel's default `database` channel. Job postings are named `opportunities` to avoid clashing with Laravel's queue table `jobs`.
+
 # 5. Entity Relationship Diagram (ERD)
 
 The following Mermaid ER diagram represents the core relational model.
 
 ```mermaid
 erDiagram
+    USERS {
+        bigint id PK
+        string email UK
+        string role
+        timestamp deactivated_at
+    }
+    CANDIDATE_PROFILES {
+        bigint id PK
+        bigint user_id FK, UK
+        string location
+        decimal experience_years
+    }
+    COMPANIES {
+        bigint id PK
+        bigint created_by FK
+        string slug UK
+    }
+    OPPORTUNITIES {
+        bigint id PK
+        bigint company_id FK
+        string slug UK
+        string status
+        timestamp published_at
+    }
+    SKILLS {
+        bigint id PK
+        string name UK
+    }
+    OPPORTUNITY_SKILL {
+        bigint opportunity_id PK, FK
+        bigint skill_id PK, FK
+    }
+    CANDIDATE_SKILL {
+        bigint candidate_profile_id PK, FK
+        bigint skill_id PK, FK
+    }
+    APPLICATIONS {
+        bigint id PK
+        bigint opportunity_id FK
+        bigint candidate_id FK
+        string status
+        timestamp applied_at
+    }
+    APPLICATION_STATUS_HISTORIES {
+        bigint id PK
+        bigint application_id FK
+        bigint changed_by FK
+        string from_status
+        string to_status
+    }
+    NOTIFICATIONS {
+        uuid id PK
+        bigint user_id FK
+        timestamp read_at
+    }
+    ACTIVITY_LOGS {
+        bigint id PK
+        bigint user_id FK
+        string action
+    }
+    BOOKMARKS {
+        bigint id PK
+        bigint candidate_id FK
+        bigint opportunity_id FK
+    }
+
     USERS ||--o| CANDIDATE_PROFILES : owns
     USERS ||--o{ COMPANIES : creates
     COMPANIES ||--o{ OPPORTUNITIES : publishes
@@ -486,6 +590,16 @@ Examples:
 
 API authentication and authorization will be enforced separately from browser-session flows.
 
+**Policies, Services and Queued Jobs**
+
+| Type     | Planned classes                                             |
+| -------- | ----------------------------------------------------------- |
+| Policies | CompanyPolicy, OpportunityPolicy, ApplicationPolicy         |
+| Services | ApplicationService, ApplicationStatusService, SearchService |
+| Jobs     | SendApplicationNotification, SendStatusChangeNotification   |
+
+Web and API controllers call the same services and policies. Jobs are dispatched after the database transaction commits.
+
 ## 8.4 Separation of Responsibilities
 
 | Component       | Responsibility                          |
@@ -507,20 +621,23 @@ Controllers should remain thin. Business rules must live in appropriate service 
 
 ## 9.1 Permission Matrix
 
-| Action                      | Candidate | Employer | Admin |
-| --------------------------- | --------- | -------- | ----- |
-| Manage own profile          | Yes       | No       | Yes   |
-| Manage own company          | No        | Yes      | Yes   |
-| Publish opportunities       | No        | Yes      | Yes   |
-| Browse opportunities        | Yes       | Yes      | Yes   |
-| Apply to opportunities      | Yes       | No       | No    |
-| View own applications       | Yes       | No       | Yes   |
-| Review company applications | No        | Yes      | Yes   |
-| Change application status   | No        | Yes      | Yes   |
-| View notifications          | Yes       | Yes      | Yes   |
-| Manage users                | No        | No       | Yes   |
-| Moderate opportunities      | No        | No       | Yes   |
-| View audit logs             | No        | No       | Yes   |
+| Action                    | Candidate | Employer    | Admin |
+| ------------------------- | --------- | ----------- | ----- |
+| Manage own account        | Yes       | Yes         | Yes   |
+| Edit candidate profile    | Own       | No          | Any   |
+| Manage company            | No        | Own         | Any   |
+| Publish and close jobs    | No        | Own company | Any   |
+| Browse published jobs     | Yes       | Yes         | Yes   |
+| Apply to jobs             | Yes       | No          | No    |
+| View applications         | Own       | Own company | Any   |
+| Withdraw application      | Own       | No          | No    |
+| Change application status | No        | Own company | Any   |
+| View notifications        | Own       | Own         | Own   |
+| Manage users              | No        | No          | Yes   |
+| Moderate jobs             | No        | No          | Yes   |
+| View audit logs           | No        | No          | Yes   |
+
+Admin accounts cannot be self-registered. "Own company" means `companies.created_by` equals the employer's user ID.
 
 ## 9.2 Authorization Rules
 
@@ -569,6 +686,17 @@ Both the current status update and history insertion must occur inside one datab
 Use authorization policies and a dedicated status-transition service to prevent unauthorized updates.
 
 History records must not be edited or deleted through normal application functionality.
+
+### Allowed Status Transitions
+
+| From         | To                                |
+| ------------ | --------------------------------- |
+| submitted    | under_review, rejected, withdrawn |
+| under_review | shortlisted, rejected, withdrawn  |
+| shortlisted  | interview, rejected, withdrawn    |
+| interview    | accepted, rejected, withdrawn     |
+
+`accepted`, `rejected` and `withdrawn` are final. Only the candidate can set `withdrawn`. The service locks the application row (`lockForUpdate`) inside the transaction so two updates cannot overwrite each other.
 
 ## 10.3 Job Publishing Rules
 
