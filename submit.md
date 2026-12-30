@@ -36,20 +36,20 @@ The design prioritizes database normalization, role-based access control, data i
 
 The following 12 modules represent the proposed business scope of the portal.
 
-| # | Module | Persona | User Story | Priority |
-| - | - | - | - | - |
-| 1 | Authentication & Accounts | All | Users can register, log in, log out, and securely manage accounts. | Mandatory |
-| 2 | Candidate Profile Management | Candidate | Candidates can create and update professional profiles. | Mandatory |
-| 3 | Company Management | Employer, Admin | Employers can manage company information and administrators can review companies. | Mandatory |
-| 4 | Job Opportunity Management | Employer, Admin | Employers can create, edit, publish, close, and manage opportunities. | Mandatory |
-| 5 | Skills Management | Candidate, Employer | Candidates can add skills and employers can associate skills with jobs. | Mandatory |
-| 6 | Job Discovery & Filtering | Candidate | Candidates can browse and filter available opportunities. | Mandatory |
-| 7 | Job Search | Candidate | Candidates can search opportunities by title, location, type, and skills. | Mandatory |
-| 8 | Job Bookmarking | Candidate | Candidates can save opportunities for future reference. | Stretch |
-| 9 | Application Management | Candidate, Employer | Candidates can apply and employers can review applications. | Mandatory |
-| 10 | Application Status Tracking | Candidate, Employer | Candidates can track application progress and employers can update statuses. | Mandatory |
-| 11 | Notifications | All | Users can receive notifications about important platform events. | Mandatory |
-| 12 | Administration & Audit | Admin | Administrators can monitor activity, manage platform records, and review system events. | Mandatory |
+| #   | Module                       | Persona             | User Story                                                                              | Priority  |
+| --- | ---------------------------- | ------------------- | --------------------------------------------------------------------------------------- | --------- |
+| 1   | Authentication & Accounts    | All                 | Users can register, log in, log out, and securely manage accounts.                      | Mandatory |
+| 2   | Candidate Profile Management | Candidate           | Candidates can create and update professional profiles.                                 | Mandatory |
+| 3   | Company Management           | Employer, Admin     | Employers can manage company information and administrators can review companies.       | Mandatory |
+| 4   | Job Opportunity Management   | Employer, Admin     | Employers can create, edit, publish, close, and manage opportunities.                   | Mandatory |
+| 5   | Skills Management            | Candidate, Employer | Candidates can add skills and employers can associate skills with jobs.                 | Mandatory |
+| 6   | Job Discovery & Filtering    | Candidate           | Candidates can browse and filter available opportunities.                               | Mandatory |
+| 7   | Job Search                   | Candidate           | Candidates can search opportunities by title, location, type, and skills.               | Mandatory |
+| 8   | Job Bookmarking              | Candidate           | Candidates can save opportunities for future reference.                                 | Stretch   |
+| 9   | Application Management       | Candidate, Employer | Candidates can apply and employers can review applications.                             | Mandatory |
+| 10  | Application Status Tracking  | Candidate, Employer | Candidates can track application progress and employers can update statuses.            | Mandatory |
+| 11  | Notifications                | All                 | Users can receive notifications about important platform events.                        | Mandatory |
+| 12  | Administration & Audit       | Admin               | Administrators can monitor activity, manage platform records, and review system events. | Mandatory |
 
 ## 2.1 Stretch Features
 
@@ -67,18 +67,18 @@ Stretch features will not delay the core six-week implementation.
 
 ## 2.2 Persona User Stories
 
-| ID | Persona | User story and acceptance check | Priority |
-| - | - | - | - |
-| C-01 | Candidate | As a candidate, I can apply once to an open job; a second attempt is rejected. | Mandatory |
-| C-02 | Candidate | As a candidate, I can withdraw my own application; the change is kept in history. | Mandatory |
+| ID   | Persona   | User story and acceptance check                                                      | Priority  |
+| ---- | --------- | ------------------------------------------------------------------------------------ | --------- |
+| C-01 | Candidate | As a candidate, I can apply once to an open job; a second attempt is rejected.       | Mandatory |
+| C-02 | Candidate | As a candidate, I can withdraw my own application; the change is kept in history.    | Mandatory |
 | C-03 | Candidate | As a candidate, I can filter jobs by skill, location, employment and workplace type. | Mandatory |
-| C-04 | Candidate | As a candidate, I can bookmark a job to revisit it. | Stretch |
-| E-01 | Employer | As an employer, I can publish and close jobs for my own company only. | Mandatory |
-| E-02 | Employer | As an employer, I can move applicants through allowed statuses with a note. | Mandatory |
-| E-03 | Employer | As an employer, I can see hiring analytics for my company. | Stretch |
-| A-01 | Admin | As an admin, I can suspend users and unpublish jobs; each action is logged. | Mandatory |
-| A-02 | Admin | As an admin, I can filter the audit log by user and date. | Mandatory |
-| A-03 | Admin | As an admin, I can export recruitment reports. | Stretch |
+| C-04 | Candidate | As a candidate, I can bookmark a job to revisit it.                                  | Stretch   |
+| E-01 | Employer  | As an employer, I can publish and close jobs for my own company only.                | Mandatory |
+| E-02 | Employer  | As an employer, I can move applicants through allowed statuses with a note.          | Mandatory |
+| E-03 | Employer  | As an employer, I can see hiring analytics for my company.                           | Stretch   |
+| A-01 | Admin     | As an admin, I can suspend users and unpublish jobs; each action is logged.          | Mandatory |
+| A-02 | Admin     | As an admin, I can filter the audit log by user and date.                            | Mandatory |
+| A-03 | Admin     | As an admin, I can export recruitment reports.                                       | Stretch   |
 
 # 3. Functional Requirements
 
@@ -148,18 +148,18 @@ An additional `bookmarks` table supports the optional saved-jobs feature.
 
 Stores authentication and account information for all personas.
 
-| Column | Type | Constraint |
-| - | - | - |
-| id | BIGINT UNSIGNED | PK, Auto Increment |
-| name | VARCHAR(150) | NOT NULL |
-| email | VARCHAR(255) | UNIQUE, NOT NULL |
-| password | VARCHAR(255) | NOT NULL |
-| role | VARCHAR(20) | NOT NULL |
-| email_verified_at | TIMESTAMP | NULL |
-| remember_token | VARCHAR(100) | NULL |
-| deactivated_at | TIMESTAMP | NULL |
-| created_at | TIMESTAMP | NULL |
-| updated_at | TIMESTAMP | NULL |
+| Column            | Type            | Constraint         |
+| ----------------- | --------------- | ------------------ |
+| id                | BIGINT UNSIGNED | PK, Auto Increment |
+| name              | VARCHAR(150)    | NOT NULL           |
+| email             | VARCHAR(255)    | UNIQUE, NOT NULL   |
+| password          | VARCHAR(255)    | NOT NULL           |
+| role              | VARCHAR(20)     | NOT NULL           |
+| email_verified_at | TIMESTAMP       | NULL               |
+| remember_token    | VARCHAR(100)    | NULL               |
+| deactivated_at    | TIMESTAMP       | NULL               |
+| created_at        | TIMESTAMP       | NULL               |
+| updated_at        | TIMESTAMP       | NULL               |
 
 Allowed roles: `candidate`, `employer`, `admin`.
 
@@ -169,18 +169,18 @@ The application will validate role values and prevent unauthorized role assignme
 
 Stores candidate-specific professional information.
 
-| Column | Type | Constraint |
-| - | - | - |
-| id | BIGINT UNSIGNED | PK |
-| user_id | BIGINT UNSIGNED | FK, UNIQUE |
-| headline | VARCHAR(255) | NULL |
-| bio | TEXT | NULL |
-| phone | VARCHAR(30) | NULL |
-| location | VARCHAR(150) | NULL |
-| experience_years | DECIMAL(4,1) | DEFAULT 0 |
-| resume_path | VARCHAR(255) | NULL |
-| created_at | TIMESTAMP | NULL |
-| updated_at | TIMESTAMP | NULL |
+| Column           | Type            | Constraint |
+| ---------------- | --------------- | ---------- |
+| id               | BIGINT UNSIGNED | PK         |
+| user_id          | BIGINT UNSIGNED | FK, UNIQUE |
+| headline         | VARCHAR(255)    | NULL       |
+| bio              | TEXT            | NULL       |
+| phone            | VARCHAR(30)     | NULL       |
+| location         | VARCHAR(150)    | NULL       |
+| experience_years | DECIMAL(4,1)    | DEFAULT 0  |
+| resume_path      | VARCHAR(255)    | NULL       |
+| created_at       | TIMESTAMP       | NULL       |
+| updated_at       | TIMESTAMP       | NULL       |
 
 Relationship: One user has one candidate profile.
 
@@ -188,18 +188,18 @@ Relationship: One user has one candidate profile.
 
 Stores employer organization information.
 
-| Column | Type | Constraint |
-| - | - | - |
-| id | BIGINT UNSIGNED | PK |
-| name | VARCHAR(200) | NOT NULL |
-| slug | VARCHAR(220) | UNIQUE |
-| description | TEXT | NULL |
-| website | VARCHAR(255) | NULL |
-| industry | VARCHAR(120) | NULL |
-| location | VARCHAR(150) | NULL |
-| created_by | BIGINT UNSIGNED | FK → users.id |
-| created_at | TIMESTAMP | NULL |
-| updated_at | TIMESTAMP | NULL |
+| Column      | Type            | Constraint    |
+| ----------- | --------------- | ------------- |
+| id          | BIGINT UNSIGNED | PK            |
+| name        | VARCHAR(200)    | NOT NULL      |
+| slug        | VARCHAR(220)    | UNIQUE        |
+| description | TEXT            | NULL          |
+| website     | VARCHAR(255)    | NULL          |
+| industry    | VARCHAR(120)    | NULL          |
+| location    | VARCHAR(150)    | NULL          |
+| created_by  | BIGINT UNSIGNED | FK → users.id |
+| created_at  | TIMESTAMP       | NULL          |
+| updated_at  | TIMESTAMP       | NULL          |
 
 Relationship: One company can publish multiple opportunities.
 
@@ -207,24 +207,24 @@ Relationship: One company can publish multiple opportunities.
 
 Stores job opportunity information.
 
-| Column | Type | Constraint |
-| - | - | - |
-| id | BIGINT UNSIGNED | PK |
-| company_id | BIGINT UNSIGNED | FK |
-| title | VARCHAR(200) | NOT NULL |
-| slug | VARCHAR(220) | UNIQUE |
-| description | LONGTEXT | NOT NULL |
-| requirements | TEXT | NULL |
-| location | VARCHAR(150) | NULL |
-| employment_type | VARCHAR(30) | NOT NULL |
-| workplace_type | VARCHAR(20) | NOT NULL |
-| salary_min | DECIMAL(12,2) | NULL |
-| salary_max | DECIMAL(12,2) | NULL |
-| status | VARCHAR(20) | NOT NULL |
-| published_at | TIMESTAMP | NULL |
-| expires_at | TIMESTAMP | NULL |
-| created_at | TIMESTAMP | NULL |
-| updated_at | TIMESTAMP | NULL |
+| Column          | Type            | Constraint |
+| --------------- | --------------- | ---------- |
+| id              | BIGINT UNSIGNED | PK         |
+| company_id      | BIGINT UNSIGNED | FK         |
+| title           | VARCHAR(200)    | NOT NULL   |
+| slug            | VARCHAR(220)    | UNIQUE     |
+| description     | LONGTEXT        | NOT NULL   |
+| requirements    | TEXT            | NULL       |
+| location        | VARCHAR(150)    | NULL       |
+| employment_type | VARCHAR(30)     | NOT NULL   |
+| workplace_type  | VARCHAR(20)     | NOT NULL   |
+| salary_min      | DECIMAL(12,2)   | NULL       |
+| salary_max      | DECIMAL(12,2)   | NULL       |
+| status          | VARCHAR(20)     | NOT NULL   |
+| published_at    | TIMESTAMP       | NULL       |
+| expires_at      | TIMESTAMP       | NULL       |
+| created_at      | TIMESTAMP       | NULL       |
+| updated_at      | TIMESTAMP       | NULL       |
 
 Employment types: `full_time`, `part_time`, `contract`, `internship`.
 
@@ -236,22 +236,22 @@ Opportunity statuses: `draft`, `published`, `closed`.
 
 Stores reusable skill records.
 
-| Column | Type | Constraint |
-| - | - | - |
-| id | BIGINT UNSIGNED | PK |
-| name | VARCHAR(100) | UNIQUE |
-| slug | VARCHAR(120) | UNIQUE |
-| created_at | TIMESTAMP | NULL |
-| updated_at | TIMESTAMP | NULL |
+| Column     | Type            | Constraint |
+| ---------- | --------------- | ---------- |
+| id         | BIGINT UNSIGNED | PK         |
+| name       | VARCHAR(100)    | UNIQUE     |
+| slug       | VARCHAR(120)    | UNIQUE     |
+| created_at | TIMESTAMP       | NULL       |
+| updated_at | TIMESTAMP       | NULL       |
 
 ### F. opportunity_skill
 
 Many-to-many relationship between opportunities and required skills.
 
-| Column | Type | Constraint |
-| - | - | - |
-| opportunity_id | BIGINT UNSIGNED | PK, FK |
-| skill_id | BIGINT UNSIGNED | PK, FK |
+| Column         | Type            | Constraint |
+| -------------- | --------------- | ---------- |
+| opportunity_id | BIGINT UNSIGNED | PK, FK     |
+| skill_id       | BIGINT UNSIGNED | PK, FK     |
 
 Composite primary key: `(opportunity_id, skill_id)`.
 
@@ -259,11 +259,11 @@ Composite primary key: `(opportunity_id, skill_id)`.
 
 Many-to-many relationship between candidate profiles and skills.
 
-| Column | Type | Constraint |
-| - | - | - |
-| candidate_profile_id | BIGINT UNSIGNED | PK, FK |
-| skill_id | BIGINT UNSIGNED | PK, FK |
-| proficiency_level | VARCHAR(30) | NULL |
+| Column               | Type            | Constraint |
+| -------------------- | --------------- | ---------- |
+| candidate_profile_id | BIGINT UNSIGNED | PK, FK     |
+| skill_id             | BIGINT UNSIGNED | PK, FK     |
+| proficiency_level    | VARCHAR(30)     | NULL       |
 
 Composite primary key: `(candidate_profile_id, skill_id)`.
 
@@ -271,16 +271,16 @@ Composite primary key: `(candidate_profile_id, skill_id)`.
 
 Stores candidate applications for opportunities.
 
-| Column | Type | Constraint |
-| - | - | - |
-| id | BIGINT UNSIGNED | PK |
-| opportunity_id | BIGINT UNSIGNED | FK |
-| candidate_id | BIGINT UNSIGNED | FK → users.id |
-| cover_letter | TEXT | NULL |
-| status | VARCHAR(30) | NOT NULL |
-| applied_at | TIMESTAMP | NOT NULL |
-| created_at | TIMESTAMP | NULL |
-| updated_at | TIMESTAMP | NULL |
+| Column         | Type            | Constraint    |
+| -------------- | --------------- | ------------- |
+| id             | BIGINT UNSIGNED | PK            |
+| opportunity_id | BIGINT UNSIGNED | FK            |
+| candidate_id   | BIGINT UNSIGNED | FK → users.id |
+| cover_letter   | TEXT            | NULL          |
+| status         | VARCHAR(30)     | NOT NULL      |
+| applied_at     | TIMESTAMP       | NOT NULL      |
+| created_at     | TIMESTAMP       | NULL          |
+| updated_at     | TIMESTAMP       | NULL          |
 
 Allowed statuses:
 
@@ -302,15 +302,15 @@ This prevents a candidate from submitting duplicate applications for the same op
 
 An append-only table that records every application status transition.
 
-| Column | Type | Constraint |
-| - | - | - |
-| id | BIGINT UNSIGNED | PK |
-| application_id | BIGINT UNSIGNED | FK |
-| from_status | VARCHAR(30) | NULL for initial state |
-| to_status | VARCHAR(30) | NOT NULL |
-| changed_by | BIGINT UNSIGNED | FK → users.id, NULL for system |
-| note | TEXT | NULL |
-| created_at | TIMESTAMP | NOT NULL |
+| Column         | Type            | Constraint                     |
+| -------------- | --------------- | ------------------------------ |
+| id             | BIGINT UNSIGNED | PK                             |
+| application_id | BIGINT UNSIGNED | FK                             |
+| from_status    | VARCHAR(30)     | NULL for initial state         |
+| to_status      | VARCHAR(30)     | NOT NULL                       |
+| changed_by     | BIGINT UNSIGNED | FK → users.id, NULL for system |
+| note           | TEXT            | NULL                           |
+| created_at     | TIMESTAMP       | NOT NULL                       |
 
 Every status change creates a new record.
 
@@ -322,15 +322,15 @@ A transaction will update `applications.status` and insert the corresponding his
 
 Stores user notifications.
 
-| Column | Type | Constraint |
-| - | - | - |
-| id | CHAR(36) | PK |
-| user_id | BIGINT UNSIGNED | FK |
-| type | VARCHAR(255) | NOT NULL |
-| data | JSON | NOT NULL |
-| read_at | TIMESTAMP | NULL |
-| created_at | TIMESTAMP | NULL |
-| updated_at | TIMESTAMP | NULL |
+| Column     | Type            | Constraint |
+| ---------- | --------------- | ---------- |
+| id         | CHAR(36)        | PK         |
+| user_id    | BIGINT UNSIGNED | FK         |
+| type       | VARCHAR(255)    | NOT NULL   |
+| data       | JSON            | NOT NULL   |
+| read_at    | TIMESTAMP       | NULL       |
+| created_at | TIMESTAMP       | NULL       |
+| updated_at | TIMESTAMP       | NULL       |
 
 Notifications will be created for application submissions, status changes, and relevant employer activity.
 
@@ -338,16 +338,16 @@ Notifications will be created for application submissions, status changes, and r
 
 Records important platform activities for audit purposes.
 
-| Column | Type | Constraint |
-| - | - | - |
-| id | BIGINT UNSIGNED | PK |
-| user_id | BIGINT UNSIGNED | FK, NULL |
-| action | VARCHAR(100) | NOT NULL |
-| subject_type | VARCHAR(100) | NULL |
-| subject_id | BIGINT UNSIGNED | NULL |
-| metadata | JSON | NULL |
-| ip_address | VARCHAR(45) | NULL |
-| created_at | TIMESTAMP | NOT NULL |
+| Column       | Type            | Constraint |
+| ------------ | --------------- | ---------- |
+| id           | BIGINT UNSIGNED | PK         |
+| user_id      | BIGINT UNSIGNED | FK, NULL   |
+| action       | VARCHAR(100)    | NOT NULL   |
+| subject_type | VARCHAR(100)    | NULL       |
+| subject_id   | BIGINT UNSIGNED | NULL       |
+| metadata     | JSON            | NULL       |
+| ip_address   | VARCHAR(45)     | NULL       |
+| created_at   | TIMESTAMP       | NOT NULL   |
 
 Activity logs should be append-only through normal application operations.
 
@@ -355,30 +355,30 @@ Activity logs should be append-only through normal application operations.
 
 Stores candidate-saved opportunities.
 
-| Column | Type | Constraint |
-| - | - | - |
-| id | BIGINT UNSIGNED | PK |
-| candidate_id | BIGINT UNSIGNED | FK → users.id |
-| opportunity_id | BIGINT UNSIGNED | FK |
-| created_at | TIMESTAMP | NULL |
+| Column         | Type            | Constraint    |
+| -------------- | --------------- | ------------- |
+| id             | BIGINT UNSIGNED | PK            |
+| candidate_id   | BIGINT UNSIGNED | FK → users.id |
+| opportunity_id | BIGINT UNSIGNED | FK            |
+| created_at     | TIMESTAMP       | NULL          |
 
 Unique constraint: `(candidate_id, opportunity_id)`.
 
 ## 4.2 Foreign Key Delete Rules and Checks
 
-| Foreign key | On delete | Reason |
-| - | - | - |
-| candidate_profiles.user_id → users.id | CASCADE | Profile has no meaning without user |
-| companies.created_by → users.id | RESTRICT | Company must keep an owner |
-| opportunities.company_id → companies.id | RESTRICT | Preserve job records |
-| opportunity_skill (both keys) | CASCADE | Pivot rows only |
-| candidate_skill (both keys) | CASCADE | Pivot rows only |
-| applications.opportunity_id, candidate_id | RESTRICT | Preserve application records |
-| application_status_histories.application_id | RESTRICT | Preserve audit history |
-| application_status_histories.changed_by | RESTRICT | Preserve who made the change |
-| notifications.user_id → users.id | CASCADE | Personal data of that user |
-| activity_logs.user_id → users.id | SET NULL | Keep the log entry |
-| bookmarks.candidate_id, opportunity_id | CASCADE | Convenience data only |
+| Foreign key                                 | On delete | Reason                              |
+| ------------------------------------------- | --------- | ----------------------------------- |
+| candidate_profiles.user_id → users.id       | CASCADE   | Profile has no meaning without user |
+| companies.created_by → users.id             | RESTRICT  | Company must keep an owner          |
+| opportunities.company_id → companies.id     | RESTRICT  | Preserve job records                |
+| opportunity_skill (both keys)               | CASCADE   | Pivot rows only                     |
+| candidate_skill (both keys)                 | CASCADE   | Pivot rows only                     |
+| applications.opportunity_id, candidate_id   | RESTRICT  | Preserve application records        |
+| application_status_histories.application_id | RESTRICT  | Preserve audit history              |
+| application_status_histories.changed_by     | RESTRICT  | Preserve who made the change        |
+| notifications.user_id → users.id            | CASCADE   | Personal data of that user          |
+| activity_logs.user_id → users.id            | SET NULL  | Keep the log entry                  |
+| bookmarks.candidate_id, opportunity_id      | CASCADE   | Convenience data only               |
 
 Accounts and companies with history are deactivated, not hard deleted. This needs a `users.deactivated_at` column and replaces the starter kit's account deletion for those users.
 
@@ -515,26 +515,26 @@ The design follows Third Normal Form (3NF).
 
 Indexes are designed around expected application queries.
 
-| Table | Index | Purpose |
-| - | - | - |
-| users | UNIQUE(email) | Authentication |
-| candidate_profiles | UNIQUE(user_id) | Profile lookup |
-| candidate_profiles | INDEX(location, experience_years) | Candidate filtering |
-| companies | UNIQUE(slug) | Company lookup |
-| opportunities | INDEX(status, published_at) | Published job discovery |
-| opportunities | INDEX(company_id, status) | Employer dashboard |
-| opportunities | INDEX(location, employment_type, status) | Job filtering |
-| opportunities | INDEX(workplace_type, status, published_at) | Remote/hybrid filtering |
-| opportunity_skill | PRIMARY(opportunity_id, skill_id) | Required skill lookup |
-| opportunity_skill | INDEX(skill_id, opportunity_id) | Skill-based job search |
-| candidate_skill | PRIMARY(candidate_profile_id, skill_id) | Candidate skill lookup |
-| candidate_skill | INDEX(skill_id, candidate_profile_id) | Candidate skill search |
-| applications | UNIQUE(opportunity_id, candidate_id) | Duplicate application prevention |
-| applications | INDEX(candidate_id, applied_at) | Candidate application history |
-| applications | INDEX(opportunity_id, status, applied_at) | Employer application dashboard |
-| application_status_histories | INDEX(application_id, created_at) | Status history retrieval |
-| notifications | INDEX(user_id, read_at, created_at) | Unread notification retrieval |
-| activity_logs | INDEX(user_id, created_at) | User activity auditing |
+| Table                        | Index                                       | Purpose                          |
+| ---------------------------- | ------------------------------------------- | -------------------------------- |
+| users                        | UNIQUE(email)                               | Authentication                   |
+| candidate_profiles           | UNIQUE(user_id)                             | Profile lookup                   |
+| candidate_profiles           | INDEX(location, experience_years)           | Candidate filtering              |
+| companies                    | UNIQUE(slug)                                | Company lookup                   |
+| opportunities                | INDEX(status, published_at)                 | Published job discovery          |
+| opportunities                | INDEX(company_id, status)                   | Employer dashboard               |
+| opportunities                | INDEX(location, employment_type, status)    | Job filtering                    |
+| opportunities                | INDEX(workplace_type, status, published_at) | Remote/hybrid filtering          |
+| opportunity_skill            | PRIMARY(opportunity_id, skill_id)           | Required skill lookup            |
+| opportunity_skill            | INDEX(skill_id, opportunity_id)             | Skill-based job search           |
+| candidate_skill              | PRIMARY(candidate_profile_id, skill_id)     | Candidate skill lookup           |
+| candidate_skill              | INDEX(skill_id, candidate_profile_id)       | Candidate skill search           |
+| applications                 | UNIQUE(opportunity_id, candidate_id)        | Duplicate application prevention |
+| applications                 | INDEX(candidate_id, applied_at)             | Candidate application history    |
+| applications                 | INDEX(opportunity_id, status, applied_at)   | Employer application dashboard   |
+| application_status_histories | INDEX(application_id, created_at)           | Status history retrieval         |
+| notifications                | INDEX(user_id, read_at, created_at)         | Unread notification retrieval    |
+| activity_logs                | INDEX(user_id, created_at)                  | User activity auditing           |
 
 For text-based job searches, MySQL FULLTEXT indexing can be introduced on opportunity titles and descriptions after evaluating search requirements and relevance.
 
@@ -544,18 +544,18 @@ Indexes will be validated using `EXPLAIN` against realistic synthetic datasets. 
 
 ## 8.1 Technology Stack
 
-| Layer | Technology |
-| - | - |
-| Frontend | Vue 3 |
-| UI Styling | Tailwind CSS |
-| Page Integration | Inertia.js |
-| Backend | Laravel 13 |
-| Database | MySQL 8.4 |
-| Authentication | Laravel authentication |
-| Authorization | Laravel Policies and middleware |
-| Background Processing | Laravel Queues |
-| Testing | PHPUnit / Laravel tests |
-| Version Control | Git and GitHub |
+| Layer                 | Technology                      |
+| --------------------- | ------------------------------- |
+| Frontend              | Vue 3                           |
+| UI Styling            | Tailwind CSS                    |
+| Page Integration      | Inertia.js                      |
+| Backend               | Laravel 13                      |
+| Database              | MySQL 8.4                       |
+| Authentication        | Laravel authentication          |
+| Authorization         | Laravel Policies and middleware |
+| Background Processing | Laravel Queues                  |
+| Testing               | PHPUnit / Laravel tests         |
+| Version Control       | Git and GitHub                  |
 
 ## 8.2 Request Flow
 
@@ -597,28 +597,28 @@ API authentication and authorization will be enforced separately from browser-se
 
 **Policies, Services and Queued Jobs**
 
-| Type | Planned classes |
-| - | - |
-| Policies | CompanyPolicy, OpportunityPolicy, ApplicationPolicy |
+| Type     | Planned classes                                             |
+| -------- | ----------------------------------------------------------- |
+| Policies | CompanyPolicy, OpportunityPolicy, ApplicationPolicy         |
 | Services | ApplicationService, ApplicationStatusService, SearchService |
-| Jobs | SendApplicationNotification, SendStatusChangeNotification |
+| Jobs     | SendApplicationNotification, SendStatusChangeNotification   |
 
 Web and API controllers call the same services and policies. Jobs are dispatched after the database transaction commits.
 
 ## 8.4 Separation of Responsibilities
 
-| Component | Responsibility |
-| - | - |
-| Routes | Define endpoints |
-| Middleware | Authentication and request-level access |
-| Controllers | Handle HTTP requests |
-| Form Requests | Validate input |
-| Policies | Authorize resource access |
-| Services | Execute business rules |
-| Eloquent Models | Database interaction and relationships |
-| Jobs | Asynchronous tasks |
-| Vue Components | Reusable interface elements |
-| Vue Pages | Dashboard and feature screens |
+| Component       | Responsibility                          |
+| --------------- | --------------------------------------- |
+| Routes          | Define endpoints                        |
+| Middleware      | Authentication and request-level access |
+| Controllers     | Handle HTTP requests                    |
+| Form Requests   | Validate input                          |
+| Policies        | Authorize resource access               |
+| Services        | Execute business rules                  |
+| Eloquent Models | Database interaction and relationships  |
+| Jobs            | Asynchronous tasks                      |
+| Vue Components  | Reusable interface elements             |
+| Vue Pages       | Dashboard and feature screens           |
 
 Controllers should remain thin. Business rules must live in appropriate service classes.
 
@@ -626,21 +626,21 @@ Controllers should remain thin. Business rules must live in appropriate service 
 
 ## 9.1 Permission Matrix
 
-| Action | Candidate | Employer | Admin |
-| - | - | - | - |
-| Manage own account | Yes | Yes | Yes |
-| Edit candidate profile | Own | No | Any |
-| Manage company | No | Own | Any |
-| Publish and close jobs | No | Own company | Any |
-| Browse published jobs | Yes | Yes | Yes |
-| Apply to jobs | Yes | No | No |
-| View applications | Own | Own company | Any |
-| Withdraw application | Own | No | No |
-| Change application status | No | Own company | Any |
-| View notifications | Own | Own | Own |
-| Manage users | No | No | Yes |
-| Moderate jobs | No | No | Yes |
-| View audit logs | No | No | Yes |
+| Action                    | Candidate | Employer    | Admin |
+| ------------------------- | --------- | ----------- | ----- |
+| Manage own account        | Yes       | Yes         | Yes   |
+| Edit candidate profile    | Own       | No          | Any   |
+| Manage company            | No        | Own         | Any   |
+| Publish and close jobs    | No        | Own company | Any   |
+| Browse published jobs     | Yes       | Yes         | Yes   |
+| Apply to jobs             | Yes       | No          | No    |
+| View applications         | Own       | Own company | Any   |
+| Withdraw application      | Own       | No          | No    |
+| Change application status | No        | Own company | Any   |
+| View notifications        | Own       | Own         | Own   |
+| Manage users              | No        | No          | Yes   |
+| Moderate jobs             | No        | No          | Yes   |
+| View audit logs           | No        | No          | Yes   |
 
 Admin accounts cannot be self-registered. "Own company" means `companies.created_by` equals the employer's user ID.
 
@@ -694,12 +694,12 @@ History records must not be edited or deleted through normal application functio
 
 ### Allowed Status Transitions
 
-| From | To |
-| - | - |
-| submitted | under_review, rejected, withdrawn |
-| under_review | shortlisted, rejected, withdrawn |
-| shortlisted | interview, rejected, withdrawn |
-| interview | accepted, rejected, withdrawn |
+| From         | To                                |
+| ------------ | --------------------------------- |
+| submitted    | under_review, rejected, withdrawn |
+| under_review | shortlisted, rejected, withdrawn  |
+| shortlisted  | interview, rejected, withdrawn    |
+| interview    | accepted, rejected, withdrawn     |
 
 `accepted`, `rejected` and `withdrawn` are final. Only the candidate can set `withdrawn`. The service locks the application row (`lockForUpdate`) inside the transaction so two updates cannot overwrite each other.
 
@@ -723,14 +723,14 @@ History records must not be edited or deleted through normal application functio
 
 # 11. Six-Week Technical Implementation Plan
 
-| Week | Deliverables | Main Verification |
-| - | - | - |
-| Week 1 | Environment setup, GitHub workflow, TDD, ERD and schema planning | Repository, documentation, architecture review |
-| Week 2 | MySQL migrations, Eloquent relationships, database queries, backend APIs | Database integrity and API tests |
-| Week 3 | Candidate and employer dashboards, job listings and application flows | Functional frontend testing |
-| Week 4 | RBAC, Laravel Policies, search, filters and notifications | Authorization and feature tests |
-| Week 5 | Automated tests, validation, security review and code review | Test suite and security checklist |
-| Week 6 | Production configuration, deployment, seed data and final walkthrough | Release verification and demo |
+| Week   | Deliverables                                                             | Main Verification                              |
+| ------ | ------------------------------------------------------------------------ | ---------------------------------------------- |
+| Week 1 | Environment setup, GitHub workflow, TDD, ERD and schema planning         | Repository, documentation, architecture review |
+| Week 2 | MySQL migrations, Eloquent relationships, database queries, backend APIs | Database integrity and API tests               |
+| Week 3 | Candidate and employer dashboards, job listings and application flows    | Functional frontend testing                    |
+| Week 4 | RBAC, Laravel Policies, search, filters and notifications                | Authorization and feature tests                |
+| Week 5 | Automated tests, validation, security review and code review             | Test suite and security checklist              |
+| Week 6 | Production configuration, deployment, seed data and final walkthrough    | Release verification and demo                  |
 
 ## Weekly Milestones
 
@@ -778,17 +778,17 @@ History records must not be edited or deleted through normal application functio
 
 # 12. Risk Assessment and Mitigation
 
-| Risk | Impact | Mitigation |
-| - | - | - |
-| Duplicate applications | Data inconsistency | Database composite unique constraint |
-| Unauthorized employer access | Privacy breach | Policies and ownership checks |
-| Incorrect status history | Audit failure | Transactional append-only history |
-| Poor query performance | Slow dashboards | Composite indexes and EXPLAIN |
-| Invalid user input | Application errors | Form Requests and backend validation |
-| Notification failures | Missed updates | Queue retries and failure monitoring |
-| Scope expansion | Delivery delays | Mandatory vs Stretch prioritization |
-| Real personal data exposure | Privacy risk | Synthetic datasets only |
-| Deployment configuration issues | Release failure | Environment validation and release checklist |
+| Risk                            | Impact             | Mitigation                                   |
+| ------------------------------- | ------------------ | -------------------------------------------- |
+| Duplicate applications          | Data inconsistency | Database composite unique constraint         |
+| Unauthorized employer access    | Privacy breach     | Policies and ownership checks                |
+| Incorrect status history        | Audit failure      | Transactional append-only history            |
+| Poor query performance          | Slow dashboards    | Composite indexes and EXPLAIN                |
+| Invalid user input              | Application errors | Form Requests and backend validation         |
+| Notification failures           | Missed updates     | Queue retries and failure monitoring         |
+| Scope expansion                 | Delivery delays    | Mandatory vs Stretch prioritization          |
+| Real personal data exposure     | Privacy risk       | Synthetic datasets only                      |
+| Deployment configuration issues | Release failure    | Environment validation and release checklist |
 
 # 13. Synthetic Dataset Plan
 
@@ -796,17 +796,17 @@ Only fake and synthetic data will be used during development, testing, and demon
 
 Planned sample dataset:
 
-| Entity | Target Records |
-| - | -: |
-| Candidate users | 50 |
-| Employer users | 10 |
-| Admin users | 2 |
-| Companies | 10 |
-| Opportunities | 40 |
-| Skills | 30 |
-| Applications | 150 |
-| Notifications | 100 |
-| Activity logs | 200 |
+| Entity          | Target Records |
+| --------------- | -------------: |
+| Candidate users |             50 |
+| Employer users  |             10 |
+| Admin users     |              2 |
+| Companies       |             10 |
+| Opportunities   |             40 |
+| Skills          |             30 |
+| Applications    |            150 |
+| Notifications   |            100 |
+| Activity logs   |            200 |
 
 Sample data will use fictional names, email addresses, company information, job descriptions, and application histories.
 
