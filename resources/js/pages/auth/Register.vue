@@ -60,6 +60,19 @@ defineOptions({
                 />
                 <InputError :message="errors.email" />
             </div>
+            <div class="grid gap-2">
+                <Label for="role">I am a</Label>
+                <select
+                    id="role"
+                    name="role"
+                    required
+                    class="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
+                >
+                    <option value="candidate">Candidate</option>
+                    <option value="employer">Employer</option>
+                </select>
+                <InputError :message="errors.role" />
+            </div>
 
             <div class="grid gap-2">
                 <Label for="password">Password</Label>
