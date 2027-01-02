@@ -9,11 +9,13 @@ class ApplicationStatusHistory extends Model
 {
     protected $fillable = ['from_status', 'to_status'];
 
+    /** @return BelongsTo<Application, $this> */
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
     }
 
+    /** @return BelongsTo<User, $this> */
     public function changedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'changed_by');

@@ -15,11 +15,13 @@ class Company extends Model
         return ['is_verified' => 'boolean'];
     }
 
+    /** @return BelongsTo<User, $this> */
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    /** @return HasMany<Opportunity, $this> */
     public function opportunities(): HasMany
     {
         return $this->hasMany(Opportunity::class);

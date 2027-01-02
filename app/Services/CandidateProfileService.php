@@ -11,6 +11,7 @@ class CandidateProfileService
 {
     public function __construct(private SkillService $skills) {}
 
+    /** @param array<string, mixed> $data */
     public function save(User $user, array $data): CandidateProfile
     {
         return DB::transaction(function () use ($user, $data) {

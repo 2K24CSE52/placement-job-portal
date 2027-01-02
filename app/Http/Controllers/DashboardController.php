@@ -22,8 +22,8 @@ class DashboardController extends Controller
             $completedSections = collect([
                 filled($profile?->headline),
                 filled($profile?->bio),
-                ! empty($profile?->education),
-                ! empty($profile?->experience),
+                filled($profile?->education),
+                filled($profile?->experience),
                 ($profile?->skills->isNotEmpty() ?? false),
             ])->filter()->count();
 
@@ -35,8 +35,7 @@ class DashboardController extends Controller
             $applications = $user->applications()
                 ->with([
                     'opportunity:id,title',
-                    'statusHistories' => fn ($query) =>
-                        $query->latest()->limit(5),
+                    'statusHistories' => fn ($query) => $query->latest()->limit(5),
                 ])
                 ->latest()
                 ->limit(5)
@@ -52,8 +51,7 @@ class DashboardController extends Controller
                     'rejected' => (int) ($statusCounts['rejected'] ?? 0),
                 ],
 
-                'activeApplications' =>
-                    (int) ($statusCounts['submitted'] ?? 0)
+                'activeApplications' => (int) ($statusCounts['submitted'] ?? 0)
                     + (int) ($statusCounts['shortlisted'] ?? 0),
 
                 'recentApplications' => $applications,
