@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Opportunity;
 use Illuminate\Foundation\Http\FormRequest;
 
 class OpportunityRequest extends FormRequest
@@ -12,9 +13,12 @@ class OpportunityRequest extends FormRequest
 
         return $opportunity
             ? $this->user()->can('update', $opportunity)
-            : $this->user()->can('create', \App\Models\Opportunity::class);
+            : $this->user()->can('create', Opportunity::class);
     }
 
+    /**
+     * @return array<string, array<int, string>>
+     */
     public function rules(): array
     {
         $need = $this->isMethod('post') ? 'required' : 'sometimes';

@@ -11,16 +11,19 @@ class OpportunityService
 {
     public function __construct(private SkillService $skills) {}
 
+    /** @param array<string, mixed> $data */
     public function create(Company $company, array $data): Opportunity
     {
         return $this->save($company->opportunities()->make(), $data);
     }
 
+    /** @param array<string, mixed> $data */
     public function update(Opportunity $opportunity, array $data): Opportunity
     {
         return $this->save($opportunity, $data);
     }
 
+    /** @param array<string, mixed> $data */
     private function save(Opportunity $opportunity, array $data): Opportunity
     {
         return DB::transaction(function () use ($opportunity, $data) {

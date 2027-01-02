@@ -9,11 +9,13 @@ class Skill extends Model
 {
     protected $fillable = ['name'];
 
+    /** @return BelongsToMany<CandidateProfile, $this> */
     public function candidateProfiles(): BelongsToMany
     {
         return $this->belongsToMany(CandidateProfile::class);
     }
 
+    /** @return BelongsToMany<Opportunity, $this> */
     public function opportunities(): BelongsToMany
     {
         return $this->belongsToMany(Opportunity::class);
